@@ -24,7 +24,7 @@ input_path = base_path / "a.bmp"
 output_path = base_path / "b.bmp"
 
 # Messaggio da nascondere
-msg = input("Inserisci il messaggio da nascondere: ") + "\0"
+msg = input("Messaggio: ") + "\0"
 
 # Apri immagine
 img = cv2.imread(str(input_path), cv2.IMREAD_COLOR)
