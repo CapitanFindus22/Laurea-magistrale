@@ -1,0 +1,24 @@
+
+<html>
+    <input type="file" id="file" name="file" accept=".txt">
+    <output id="output"></output>
+
+    <script>
+        document.getElementById('file').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function() {
+                const testo = reader.result;
+
+                const unicode = [...testo].filter(char =>
+                    char.codePointAt(0) > 127
+                ).join('');
+
+                document.getElementById('output').textContent = unicode;
+            };
+
+            reader.readAsText(file, 'UTF-8');
+        });
+    </script>
+</html>

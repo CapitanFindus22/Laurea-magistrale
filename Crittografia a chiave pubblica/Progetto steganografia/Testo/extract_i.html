@@ -1,0 +1,82 @@
+
+<html>
+    <input type="file" id="file" name="file" accept=".txt">
+    <output id="output"></output>
+
+    <script>
+        document.getElementById('file').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+
+            const inj = {
+                '\u200c': 'A',
+                '\u200d': 'B',
+
+                '\u200c\u200c': 'C',
+                '\u200d\u200c': 'D',
+                '\u200c\u200d': 'E',
+                '\u200d\u200d': 'F',
+
+                '\u200c\u200c\u200c': 'G',
+                '\u200c\u200c\u200d': 'H',
+                '\u200c\u200d\u200d': 'I',
+                '\u200d\u200d\u200d': 'J',
+                '\u200c\u200d\u200c': 'K',
+                '\u200d\u200c\u200c': 'L',
+                '\u200d\u200d\u200c': 'M',
+                '\u200d\u200c\u200d': 'N',
+
+                '\u200c\u200c\u200c\u200c': 'O',
+                '\u200c\u200c\u200c\u200d': 'P',
+                '\u200c\u200c\u200d\u200c': 'Q',
+                '\u200c\u200d\u200c\u200c': 'R',
+                '\u200d\u200c\u200c\u200c': 'S',
+                '\u200c\u200c\u200d\u200d': 'T',
+                '\u200d\u200d\u200c\u200c': 'U',
+                '\u200c\u200d\u200d\u200c': 'V',
+                '\u200d\u200c\u200c\u200d': 'W',
+                '\u200c\u200d\u200d\u200d': 'X',
+                '\u200d\u200d\u200d\u200c': 'Y',
+                '\u200d\u200c\u200d\u200d': 'Z',
+
+                '\u200c\u200c\u200c\u200c\u200c': ' ',
+
+                '\u200c\u200c\u200c\u200d\u200c': '0',
+                '\u200c\u200c\u200c\u200d\u200d': '1',
+                '\u200c\u200c\u200d\u200c\u200c': '2',
+                '\u200c\u200c\u200d\u200c\u200d': '3',
+                '\u200c\u200c\u200d\u200d\u200c': '4',
+                '\u200c\u200c\u200d\u200d\u200d': '5',
+                '\u200c\u200d\u200c\u200c\u200c': '6',
+                '\u200c\u200d\u200c\u200c\u200d': '7',
+                '\u200c\u200d\u200c\u200d\u200c': '8',
+                '\u200c\u200d\u200c\u200d\u200d': '9',
+
+                '\u200c\u200d\u200d\u200c\u200c': '.',
+                '\u200c\u200d\u200d\u200c\u200d': ',',
+                '\u200c\u200d\u200d\u200d\u200c': ';',
+                '\u200c\u200d\u200d\u200d\u200d': ':',
+
+                '\u200d\u200c\u200c\u200c\u200c': '!',
+                '\u200d\u200c\u200c\u200c\u200d': '?',
+
+                '\u200d\u200c\u200c\u200d\u200c': "'",
+                '\u200d\u200c\u200c\u200d\u200d': '"',
+
+                '\u200d\u200c\u200d\u200c\u200c': '-',
+                '\u200d\u200c\u200d\u200c\u200d': '(',
+                '\u200d\u200c\u200d\u200d\u200c': ')'
+            };
+
+            reader.onload = function() {
+                let testo = reader.result.match(/[^\x00-\x7F]+/g) || [];
+
+                testo = testo.map(x => inj[x]);
+
+                document.getElementById('output').textContent = testo.join('');
+            };
+
+            reader.readAsText(file, 'UTF-8');
+        });
+    </script>
+</html>
