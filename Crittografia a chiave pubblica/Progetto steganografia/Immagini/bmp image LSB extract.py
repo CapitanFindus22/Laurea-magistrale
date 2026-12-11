@@ -23,7 +23,7 @@ H = img.shape[0]
 # Indici
 i, j = 0, 0
 
-msg = ""
+msg = bytearray()
 
 # Finché non finisce immagine
 while i < H:
@@ -48,12 +48,25 @@ while i < H:
             sys.exit(1)
 
     # Conversione ASCII
-    c = chr(d)
+    msg.append(d)
 
-    # Terminatore
-    if c == "\0":
-        break
+    if d == 0: break
 
-    msg += c
+try:
+    testo = msg.decode("utf-8")
+except UnicodeDecodeError:
+    print("Errore: sequenza UTF-8 non valida")
+    sys.exit(1)
 
 print(msg)
+
+
+m = len(msg) * 8
+n = W * H
+alpha = m / n
+
+print("Caratteri:", len(msg))
+print(f"Dimensioni: {len(msg)/1024} kB\n")
+print("Bit inseriti:", m)
+print("Pixel disponibili:", n)
+print("Alpha effettiva:", alpha)

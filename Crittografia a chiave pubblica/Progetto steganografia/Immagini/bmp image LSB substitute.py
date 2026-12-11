@@ -1,6 +1,8 @@
 from pathlib import Path
 import cv2
 import sys
+import os
+import random
 
 # Modifica LSB del canale blu allineandolo al bit del messaggio da nascondere
 
@@ -24,7 +26,7 @@ input_path = base_path / "a.bmp"
 output_path = base_path / "b.bmp"
 
 # Messaggio da nascondere
-msg = input("Messaggio: ") + "\0"
+# msg = input("Messaggio: ") + "\0"
 
 # Apri immagine
 img = cv2.imread(str(input_path), cv2.IMREAD_COLOR)
@@ -38,6 +40,13 @@ if img is None:
 W = img.shape[1]
 H = img.shape[0]
 
+with open('a.txt', 'rb') as file:
+    msg = file.read() + b"\0"
+
+#msg = os.urandom(W * H // 8)
+
+msg = ''.join(str(random.randint(0, 9)) for _ in range(W * H // 12)).encode('utf-8') + b"\0"
+
 # Controllo spazio sufficiente
 if len(msg) * 8 > W * H:
     print("Messaggio troppo lungo per l'immagine")
@@ -46,10 +55,10 @@ if len(msg) * 8 > W * H:
 i, j = 0, 0
 
 # Per ogni carattere del messaggio
-for c in msg:
+for d in msg:
 
     # Valore ASCII
-    d = ord(c)
+    #d = ord(c)
 
     # Per ogni bit del carattere
     for k in range(8):
