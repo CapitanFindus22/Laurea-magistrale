@@ -68,7 +68,7 @@ my %inj = (
 );
 
 # File in cui salvare
-open (my $fh, '>', 'output2.txt') or die "Could not open file $!";
+open (my $fh, '>', 'output.txt') or die "Could not open file $!";
 
 print "Inserisci il messaggio da inserire: ";
 chomp(my $msg = <STDIN>);
