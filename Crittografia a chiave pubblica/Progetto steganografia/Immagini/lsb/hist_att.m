@@ -4,10 +4,11 @@ close all;
 
 %Histogram attack lsb
 
+%Prendi canale blu
 A = imread("out.bmp");
-
 B = A(:,:,3);
 
+%Istogramma
 h = imhist(B, 256);
 
 figure;
@@ -16,11 +17,14 @@ xlabel('Valore pixel');
 ylabel('Frequenza');
 title('Istogramma dell''immagine');
 
+%Valori pari e disp.
 even = h(1:2:end);
 odd  = h(2:2:end);
 
+%Media
 mean = (even + odd) / 2;
 
+%Accorpa bin piccoli
 even2 = [];
 mean2 = [];
 r = 0;
@@ -42,6 +46,7 @@ if s > 0 && ~isempty(mean2)
     even2(end) = even2(end) + r;
 end
 
+%Test chi2 gof
 S = sum((even2 - mean2).^2 ./ mean2);
 
 df = length(mean2) - 1;
@@ -55,6 +60,8 @@ fprintf('p-value = %.15e\n', p);
 if p < 0.05
     fprintf("Rifiuto H0, provo alpha parziale");
 
+    %Provo con metodo iterativo per msg "piccoli"
+
     B = reshape(B.', [], 1);
     N = numel(B);
     step = 1;
@@ -64,6 +71,7 @@ if p < 0.05
     p_values = [];
     pixel_counts = [];
 
+    %Calcolo p-val per insiemi incrementali
     for n = 1:step:N
 
         nuovi = B(n-step+1:n);
@@ -109,6 +117,7 @@ if p < 0.05
 
     end
 
+    %Mostro andamento
     figure;
     plot(pixel_counts/N, p_values);
     xlabel('Percentuale di pixel analizzati');

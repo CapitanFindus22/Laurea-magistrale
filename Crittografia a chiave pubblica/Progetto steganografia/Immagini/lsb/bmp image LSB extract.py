@@ -50,7 +50,8 @@ while i < H:
     # Conversione ASCII
     msg.append(d)
 
-    if d == 0: break
+    if d == 0:
+        break
 
 try:
     testo = msg.decode("utf-8")
@@ -60,7 +61,7 @@ except UnicodeDecodeError:
 
 print(msg)
 
-
+# Metriche
 m = len(msg) * 8
 n = W * H
 alpha = m / n

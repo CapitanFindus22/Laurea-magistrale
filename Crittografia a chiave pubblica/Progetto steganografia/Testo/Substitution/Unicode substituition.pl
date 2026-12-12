@@ -5,11 +5,11 @@ use warnings;
 use utf8;
 use Encode qw(encode_utf8);
 
-binmode(STDOUT, ':raw');
+binmode( STDOUT, ':raw' );
 
 my %subst = (
 
-    # Maiuscole 
+    # Maiuscole
 
     # Cirillico
     'A' => 'А',
@@ -112,13 +112,13 @@ my %subst = (
 );
 
 # File in cui salvare
-open(my $fh, '>:raw', 'output.txt') or die "Could not open file: $!";
+open( my $fh, '>:raw', 'output.txt' ) or die "Could not open file: $!";
 
 print "Inserisci il messaggio da inserire: ";
-chomp(my $msg = <STDIN>);
+chomp( my $msg = <STDIN> );
 
 print "Inserisci la stringa in cui inserirlo: ";
-chomp(my $cover = <STDIN>);
+chomp( my $cover = <STDIN> );
 
 # Togli caratteri di controllo
 $cover =~ s/[\x00-\x1F\x7F-\x9F]//g;
@@ -126,23 +126,23 @@ $cover =~ s/[\x00-\x1F\x7F-\x9F]//g;
 my $i = 0;
 
 # Per ogni carattere da inserire
-for my $char (split //, $msg) {
+for my $char ( split //, $msg ) {
 
     # Skip se non è possibile sostituzione
-    next unless exists $subst{$char}; 
+    next unless exists $subst{$char};
 
     # Trova carattere sostituibile dopo posizione i
-    $i = index($cover, $char, $i);
+    $i = index( $cover, $char, $i );
 
     # Se non trovo nulla interrompo
     last if $i == -1;
 
     # Sostituisci
-    substr($cover, $i, 1) = $subst{$char};
-    
+    substr( $cover, $i, 1 ) = $subst{$char};
+
     # Metti i dopo carattere sostituito
     $i = $i + 1;
-     
+
 }
 
 # Salva risultato nel file

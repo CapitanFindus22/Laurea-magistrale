@@ -5,6 +5,7 @@ msg = "CIAO"
 
 t = []
 
+# Converti msg in lista di colori
 for ch in msg:
 
     byte = ord(ch)
@@ -15,8 +16,8 @@ for ch in msg:
     # 4 bit più significativi
     high = (byte & 0xF0) >> 4
 
-    t.append(c.b2c(format(high, '04b').encode('ascii')))
-    t.append(c.b2c(format(low, '04b').encode('ascii')))
+    t.append(c.b2c(format(high, "04b").encode("ascii")))
+    t.append(c.b2c(format(low, "04b").encode("ascii")))
 
 texts = [
     "Ciao!",
@@ -26,7 +27,8 @@ texts = [
     "Arrivederci!",
     "A domani!",
     "Buona giornata!",
-    "Ciao di nuovo!"
+    "Ciao di nuovo!",
 ]
 
+# Genera
 Subtitles_gen.generate_subtitles(texts, t, "subs_2_insert.ass")
