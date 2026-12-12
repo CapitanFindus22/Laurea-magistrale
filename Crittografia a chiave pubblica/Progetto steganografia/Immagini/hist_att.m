@@ -4,7 +4,7 @@ close all;
 
 %Histogram attack lsb
 
-A = imread("b.bmp");
+A = imread("out.bmp");
 
 B = A(:,:,3);
 

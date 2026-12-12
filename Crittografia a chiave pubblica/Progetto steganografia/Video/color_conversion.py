@@ -24,3 +24,18 @@ def c2b(rgb):
     return {
         value: key for key, value in COLORS.items()
     }[rgb]
+
+def ass_to_rgb(color):
+    color = color.replace("&H", "").replace("&h", "").strip()
+
+    # AABBGGRR
+    color = color[-8:].zfill(8)
+
+    alpha, blue, green, red = (
+        color[0:2],
+        color[2:4],
+        color[4:6],
+        color[6:8]
+    )
+
+    return tuple(int(x, 16) for x in (red, green, blue))

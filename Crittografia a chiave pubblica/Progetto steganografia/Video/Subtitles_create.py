@@ -1,5 +1,5 @@
-import conversion as c
-import sub_gen
+import color_conversion as c
+import Subtitles_gen as Subtitles_gen
 
 msg = "CIAO"
 
@@ -29,4 +29,4 @@ texts = [
     "Ciao di nuovo!"
 ]
 
-sub_gen.generate_subtitles(texts, t, "output.ass")
+Subtitles_gen.generate_subtitles(texts, t, "subs_2_insert.ass")

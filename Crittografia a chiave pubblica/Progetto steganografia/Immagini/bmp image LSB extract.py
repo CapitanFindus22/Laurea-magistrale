@@ -6,7 +6,7 @@ import sys
 
 # Percorso dei file
 base_path = Path(__file__).resolve().parent
-input_path = base_path / "b.bmp"
+input_path = base_path / "out.bmp"
 
 # Apri immagine
 img = cv2.imread(str(input_path), cv2.IMREAD_COLOR)

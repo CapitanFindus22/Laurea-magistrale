@@ -22,8 +22,8 @@ import random
 
 # Percorso dei file
 base_path = Path(__file__).resolve().parent
-input_path = base_path / "a.bmp"
-output_path = base_path / "b.bmp"
+input_path = base_path / "in.bmp"
+output_path = base_path / "out.bmp"
 
 # Messaggio da nascondere
 # msg = input("Messaggio: ") + "\0"
@@ -40,7 +40,7 @@ if img is None:
 W = img.shape[1]
 H = img.shape[0]
 
-with open('a.txt', 'rb') as file:
+with open('in.txt', 'rb') as file:
     msg = file.read() + b"\0"
 
 #msg = os.urandom(W * H // 8)
