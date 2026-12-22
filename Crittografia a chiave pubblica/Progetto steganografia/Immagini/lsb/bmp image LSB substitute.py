@@ -25,9 +25,6 @@ base_path = Path(__file__).resolve().parent
 input_path = base_path / "in.bmp"
 output_path = base_path / "out.bmp"
 
-# Messaggio da nascondere
-# msg = input("Messaggio: ") + "\0"
-
 # Apri immagine
 img = cv2.imread(str(input_path), cv2.IMREAD_COLOR)
 
@@ -40,11 +37,17 @@ if img is None:
 W = img.shape[1]
 H = img.shape[0]
 
+# Messaggio da input
+# msg = input("Messaggio: ") + "\0"
+
+# Messaggio da file
 """ with open("in.txt", "rb") as file:
     msg = file.read() + b"\0" """
 
+# Messaggio totalmente casuale
 msg = os.urandom(W * H // 30) + b"\0"
 
+# Messaggio fatto di numeri casuali
 """ msg = (
     "".join(str(random.randint(0, 9)) for _ in range(W * H // 12)).encode("utf-8")
     + b"\0"
