@@ -40,15 +40,15 @@ if img is None:
 W = img.shape[1]
 H = img.shape[0]
 
-with open("in.txt", "rb") as file:
-    msg = file.read() + b"\0"
+""" with open("in.txt", "rb") as file:
+    msg = file.read() + b"\0" """
 
-# msg = os.urandom(W * H // 8)
+msg = os.urandom(W * H // 30) + b"\0"
 
-msg = (
+""" msg = (
     "".join(str(random.randint(0, 9)) for _ in range(W * H // 12)).encode("utf-8")
     + b"\0"
-)
+) """
 
 # Controllo spazio sufficiente
 if len(msg) * 8 > W * H:

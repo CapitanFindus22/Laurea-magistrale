@@ -1,5 +1,7 @@
 #!/usr/bin/perl
 
+#Basato su "A New Text Steganography Method By Using Non-Printing Unicode Characters", A. E. Ali
+
 use strict;
 use warnings;
 use utf8;
